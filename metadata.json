@@ -1,0 +1,6 @@
+{
+  "name": "The Braj - Vrindavan Heritage & Sacred Pilgrimage Platform",
+  "description": "World-class luxury editorial spiritual and pilgrimage destination platform for Vrindavan and the sacred Braj Bhumi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

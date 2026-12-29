@@ -1,0 +1,470 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Reusable hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidBookingRef(ref) {
+      return ref is string && ref.size() >= 6 && ref.size() <= 32 && ref.matches('^TB-[0-9]{4}-[A-Z0-9]{6}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'pipelineclients@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrapAdmin() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidBoundedStringList(data, key, maxLen) {
+      return !(key in data) || (
+        data[key] is list &&
+        data[key].size() <= maxLen &&
+        (data[key].size() == 0 || (data[key][0] is string && data[key][0].size() <= 120))
+      );
+    }
+
+    function isValidCatalogTemple(data) {
+      return data.keys().hasAll(['id', 'nameHi', 'nameEn', 'active', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'slug', 'nameHi', 'nameEn', 'shortNameHi', 'shortNameEn',
+          'cityHi', 'cityEn', 'aartiSummaryHi', 'aartiSummaryEn', 'aartiSchedule',
+          'dressCodeHi', 'dressCodeEn', 'blackoutDates', 'seasonalNoteHi', 'seasonalNoteEn',
+          'active', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.nameHi is string && data.nameHi.size() >= 1 && data.nameHi.size() <= 180
+        && data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 180
+        && isValidOptionalString(data, 'slug', 96)
+        && isValidOptionalString(data, 'shortNameHi', 80)
+        && isValidOptionalString(data, 'shortNameEn', 80)
+        && isValidOptionalString(data, 'cityHi', 80)
+        && isValidOptionalString(data, 'cityEn', 80)
+        && isValidOptionalString(data, 'aartiSummaryHi', 1200)
+        && isValidOptionalString(data, 'aartiSummaryEn', 1200)
+        && isValidOptionalString(data, 'dressCodeHi', 600)
+        && isValidOptionalString(data, 'dressCodeEn', 600)
+        && isValidOptionalString(data, 'seasonalNoteHi', 400)
+        && isValidOptionalString(data, 'seasonalNoteEn', 400)
+        && (!('aartiSchedule' in data) || (data.aartiSchedule is list && data.aartiSchedule.size() <= 10))
+        && isValidBoundedStringList(data, 'blackoutDates', 30)
+        && data.active is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTempleService(data) {
+      return data.keys().hasAll(['id', 'templeId', 'type', 'nameHi', 'nameEn', 'serviceFee', 'approxTempleOffering', 'active', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'templeId', 'type', 'nameHi', 'nameEn', 'descriptionHi', 'descriptionEn',
+          'serviceFee', 'approxTempleOffering', 'depositPercent', 'dailyQuota', 'active', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.templeId)
+        && data.type in ['darshan', 'vip', 'pooja', 'itra', 'phool_bangla', 'bhog_prasad', 'aarti']
+        && data.nameHi is string && data.nameHi.size() >= 1 && data.nameHi.size() <= 180
+        && data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 180
+        && isValidOptionalString(data, 'descriptionHi', 1200)
+        && isValidOptionalString(data, 'descriptionEn', 1200)
+        && data.serviceFee is number && data.serviceFee >= 0 && data.serviceFee <= 500000
+        && data.approxTempleOffering is number && data.approxTempleOffering >= 0 && data.approxTempleOffering <= 500000
+        && (!('depositPercent' in data) || (data.depositPercent is number && data.depositPercent >= 0 && data.depositPercent <= 100))
+        && (!('dailyQuota' in data) || (data.dailyQuota is number && data.dailyQuota >= 0 && data.dailyQuota <= 500))
+        && data.active is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStay(data) {
+      return data.keys().hasAll(['id', 'templeId', 'tier', 'nameHi', 'nameEn', 'pricePerNight', 'active', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'templeId', 'tier', 'nameHi', 'nameEn', 'distanceTextHi', 'distanceTextEn',
+          'pricePerNight', 'satvikDining', 'active', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.templeId)
+        && data.tier in ['budget', 'comfort', 'luxury', 'vip']
+        && data.nameHi is string && data.nameHi.size() >= 1 && data.nameHi.size() <= 160
+        && data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 160
+        && isValidOptionalString(data, 'distanceTextHi', 120)
+        && isValidOptionalString(data, 'distanceTextEn', 120)
+        && data.pricePerNight is number && data.pricePerNight >= 0 && data.pricePerNight <= 500000
+        && (!('satvikDining' in data) || data.satvikDining is bool)
+        && data.active is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCab(data) {
+      return data.keys().hasAll(['id', 'nameHi', 'nameEn', 'vehicleType', 'maxPassengers', 'flatRate', 'active', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'nameHi', 'nameEn', 'vehicleType', 'maxPassengers', 'flatRate', 'active', 'updatedAt'])
+        && isValidId(data.id)
+        && data.nameHi is string && data.nameHi.size() >= 1 && data.nameHi.size() <= 160
+        && data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 160
+        && data.vehicleType in ['sedan', 'suv', 'tempo', 'luxury']
+        && data.maxPassengers is number && data.maxPassengers >= 1 && data.maxPassengers <= 30
+        && data.flatRate is number && data.flatRate >= 0 && data.flatRate <= 200000
+        && data.active is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPackage(data) {
+      return data.keys().hasAll(['id', 'nameHi', 'nameEn', 'templeIds', 'daysCount', 'basePricePerPerson', 'active', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'nameHi', 'nameEn', 'summaryHi', 'summaryEn', 'templeIds', 'daysCount', 'basePricePerPerson', 'active', 'updatedAt'])
+        && isValidId(data.id)
+        && data.nameHi is string && data.nameHi.size() >= 1 && data.nameHi.size() <= 180
+        && data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 180
+        && isValidOptionalString(data, 'summaryHi', 800)
+        && isValidOptionalString(data, 'summaryEn', 800)
+        && data.templeIds is list && data.templeIds.size() >= 1 && data.templeIds.size() <= 5
+        && data.templeIds[0] is string && data.templeIds[0].size() <= 64
+        && data.daysCount is number && data.daysCount >= 1 && data.daysCount <= 30
+        && data.basePricePerPerson is number && data.basePricePerPerson >= 0 && data.basePricePerPerson <= 500000
+        && data.active is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNotice(data) {
+      return data.keys().hasAll(['id', 'category', 'titleHi', 'titleEn', 'active', 'createdAt'])
+        && data.keys().hasOnly(['id', 'templeId', 'category', 'titleHi', 'titleEn', 'bodyHi', 'bodyEn', 'dateLabel', 'active', 'createdAt'])
+        && isValidId(data.id)
+        && isValidOptionalString(data, 'templeId', 64)
+        && data.category in ['advisory', 'festival', 'slot', 'heritage']
+        && data.titleHi is string && data.titleHi.size() >= 1 && data.titleHi.size() <= 180
+        && data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 180
+        && isValidOptionalString(data, 'bodyHi', 1500)
+        && isValidOptionalString(data, 'bodyEn', 1500)
+        && isValidOptionalString(data, 'dateLabel', 40)
+        && data.active is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll(['helplineDisplay', 'helplineRaw', 'defaultDepositPercent', 'updatedAt'])
+        && data.keys().hasOnly([
+          'helplineDisplay', 'helplineRaw', 'upiId', 'upiPayeeName', 'defaultDepositPercent',
+          'whatsappTemplateHi', 'whatsappTemplateEn', 'smsTemplateHi', 'smsTemplateEn', 'updatedAt'
+        ])
+        && data.helplineDisplay is string && data.helplineDisplay.size() >= 6 && data.helplineDisplay.size() <= 32
+        && data.helplineRaw is string && data.helplineRaw.size() >= 6 && data.helplineRaw.size() <= 20 && data.helplineRaw.matches('^[0-9]+$')
+        && isValidOptionalString(data, 'upiId', 100)
+        && isValidOptionalString(data, 'upiPayeeName', 120)
+        && data.defaultDepositPercent is number && data.defaultDepositPercent >= 0 && data.defaultDepositPercent <= 100
+        && isValidOptionalString(data, 'whatsappTemplateHi', 1500)
+        && isValidOptionalString(data, 'whatsappTemplateEn', 1500)
+        && isValidOptionalString(data, 'smsTemplateHi', 500)
+        && isValidOptionalString(data, 'smsTemplateEn', 500)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll([
+          'bookingRef', 'templeId', 'templeNameHi', 'templeNameEn', 'serviceNameHi', 'serviceNameEn',
+          'bookingType', 'yatraDate', 'timeSlot', 'devoteesCount', 'devoteeName', 'devoteePhone',
+          'language', 'serviceFeeTotal', 'templeOfferingEst', 'stayTotal', 'cabTotal', 'addonsTotal',
+          'grandTotal', 'depositAmount', 'balanceDue', 'paymentMethod', 'paymentStatus', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'bookingRef', 'ownerUid', 'templeId', 'templeNameHi', 'templeNameEn',
+          'serviceId', 'serviceNameHi', 'serviceNameEn', 'bookingType', 'packageId',
+          'packageTempleIds', 'stayId', 'stayName', 'nightsCount', 'cabId', 'cabName',
+          'yatraDate', 'timeSlot', 'devoteesCount', 'addonsSummary',
+          'devoteeName', 'devoteePhone', 'devoteeEmail', 'devoteeCity', 'gotraNotes',
+          'language', 'serviceFeeTotal', 'templeOfferingEst', 'stayTotal', 'cabTotal', 'addonsTotal',
+          'grandTotal', 'depositAmount', 'balanceDue', 'paymentMethod', 'paymentStatus', 'paymentReference',
+          'status', 'assignedSevak', 'assignedSevakPhone', 'adminNotes', 'createdAt', 'updatedAt'
+        ])
+        && isValidBookingRef(data.bookingRef)
+        && isValidOptionalString(data, 'ownerUid', 128)
+        && isValidId(data.templeId)
+        && data.templeNameHi is string && data.templeNameHi.size() >= 1 && data.templeNameHi.size() <= 200
+        && data.templeNameEn is string && data.templeNameEn.size() >= 1 && data.templeNameEn.size() <= 200
+        && isValidOptionalString(data, 'serviceId', 80)
+        && data.serviceNameHi is string && data.serviceNameHi.size() >= 1 && data.serviceNameHi.size() <= 220
+        && data.serviceNameEn is string && data.serviceNameEn.size() >= 1 && data.serviceNameEn.size() <= 220
+        && data.bookingType in ['service', 'package']
+        && isValidOptionalString(data, 'packageId', 80)
+        && isValidBoundedStringList(data, 'packageTempleIds', 5)
+        && isValidOptionalString(data, 'stayId', 80)
+        && isValidOptionalString(data, 'stayName', 180)
+        && (!('nightsCount' in data) || (data.nightsCount is number && data.nightsCount >= 0 && data.nightsCount <= 30))
+        && isValidOptionalString(data, 'cabId', 80)
+        && isValidOptionalString(data, 'cabName', 180)
+        && data.yatraDate is string && data.yatraDate.size() == 10 && data.yatraDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.timeSlot is string && data.timeSlot.size() >= 1 && data.timeSlot.size() <= 60
+        && data.devoteesCount is number && data.devoteesCount >= 1 && data.devoteesCount <= 50
+        && isValidOptionalString(data, 'addonsSummary', 400)
+        && data.devoteeName is string && data.devoteeName.size() >= 2 && data.devoteeName.size() <= 120
+        && data.devoteePhone is string && data.devoteePhone.size() >= 8 && data.devoteePhone.size() <= 20
+        && isValidOptionalString(data, 'devoteeEmail', 120)
+        && isValidOptionalString(data, 'devoteeCity', 120)
+        && isValidOptionalString(data, 'gotraNotes', 400)
+        && data.language in ['hi', 'en']
+        && data.serviceFeeTotal is number && data.serviceFeeTotal >= 0 && data.serviceFeeTotal <= 2000000
+        && data.templeOfferingEst is number && data.templeOfferingEst >= 0 && data.templeOfferingEst <= 2000000
+        && data.stayTotal is number && data.stayTotal >= 0 && data.stayTotal <= 2000000
+        && data.cabTotal is number && data.cabTotal >= 0 && data.cabTotal <= 500000
+        && data.addonsTotal is number && data.addonsTotal >= 0 && data.addonsTotal <= 500000
+        && data.grandTotal is number && data.grandTotal >= 0 && data.grandTotal <= 5000000
+        && data.depositAmount is number && data.depositAmount >= 0 && data.depositAmount <= 5000000
+        && data.balanceDue is number && data.balanceDue >= 0 && data.balanceDue <= 5000000
+        && data.paymentMethod in ['razorpay', 'upi_utr', 'pay_later']
+        && data.paymentStatus in ['pending', 'awaiting_verification', 'deposit_paid', 'refunded']
+        && isValidOptionalString(data, 'paymentReference', 120)
+        && data.status in ['pending', 'confirmed', 'in_progress', 'completed', 'cancelled']
+        && isValidOptionalString(data, 'assignedSevak', 120)
+        && isValidOptionalString(data, 'assignedSevakPhone', 20)
+        && isValidOptionalString(data, 'adminNotes', 600)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBookingLookup(data) {
+      return data.keys().hasAll([
+          'bookingRef', 'templeId', 'templeNameHi', 'templeNameEn', 'serviceNameHi', 'serviceNameEn',
+          'yatraDate', 'timeSlot', 'devoteesCount', 'maskedPhone', 'grandTotal', 'depositAmount',
+          'balanceDue', 'paymentMethod', 'paymentStatus', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'bookingRef', 'templeId', 'templeNameHi', 'templeNameEn', 'serviceNameHi', 'serviceNameEn',
+          'yatraDate', 'timeSlot', 'devoteesCount', 'maskedPhone', 'stayName', 'cabName',
+          'addonsSummary', 'grandTotal', 'depositAmount', 'balanceDue', 'paymentMethod',
+          'paymentStatus', 'status', 'assignedSevak', 'assignedSevakPhone', 'createdAt', 'updatedAt'
+        ])
+        && isValidBookingRef(data.bookingRef)
+        && isValidId(data.templeId)
+        && data.templeNameHi is string && data.templeNameHi.size() >= 1 && data.templeNameHi.size() <= 200
+        && data.templeNameEn is string && data.templeNameEn.size() >= 1 && data.templeNameEn.size() <= 200
+        && data.serviceNameHi is string && data.serviceNameHi.size() >= 1 && data.serviceNameHi.size() <= 220
+        && data.serviceNameEn is string && data.serviceNameEn.size() >= 1 && data.serviceNameEn.size() <= 220
+        && data.yatraDate is string && data.yatraDate.size() == 10 && data.yatraDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.timeSlot is string && data.timeSlot.size() >= 1 && data.timeSlot.size() <= 60
+        && data.devoteesCount is number && data.devoteesCount >= 1 && data.devoteesCount <= 50
+        && data.maskedPhone is string && data.maskedPhone.size() >= 4 && data.maskedPhone.size() <= 20
+        && isValidOptionalString(data, 'stayName', 180)
+        && isValidOptionalString(data, 'cabName', 180)
+        && isValidOptionalString(data, 'addonsSummary', 400)
+        && data.grandTotal is number && data.grandTotal >= 0 && data.grandTotal <= 5000000
+        && data.depositAmount is number && data.depositAmount >= 0 && data.depositAmount <= 5000000
+        && data.balanceDue is number && data.balanceDue >= 0 && data.balanceDue <= 5000000
+        && data.paymentMethod in ['razorpay', 'upi_utr', 'pay_later']
+        && data.paymentStatus in ['pending', 'awaiting_verification', 'deposit_paid', 'refunded']
+        && data.status in ['pending', 'confirmed', 'in_progress', 'completed', 'cancelled']
+        && isValidOptionalString(data, 'assignedSevak', 120)
+        && isValidOptionalString(data, 'assignedSevakPhone', 20)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSlotLock(data) {
+      return data.keys().hasAll(['templeId', 'yatraDate', 'timeSlot', 'bookedCount', 'updatedAt'])
+        && data.keys().hasOnly(['templeId', 'yatraDate', 'timeSlot', 'bookedCount', 'updatedAt'])
+        && isValidId(data.templeId)
+        && data.yatraDate is string && data.yatraDate.size() == 10 && data.yatraDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.timeSlot is string && data.timeSlot.size() >= 1 && data.timeSlot.size() <= 60
+        && data.bookedCount is number && data.bookedCount >= 0 && data.bookedCount <= 5000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && isValidOptionalString(data, 'displayName', 120)
+        && data.role in ['super_admin', 'coordinator']
+        && data.createdAt is timestamp;
+    }
+
+    // Health check document for startup testConnection()
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Public catalog collections (admin-only writes)
+    match /catalogTemples/{templeId} {
+      allow get: if isValidId(templeId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(templeId) && isValidCatalogTemple(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(templeId) && isValidCatalogTemple(incoming()) && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'slug', 'nameHi', 'nameEn', 'shortNameHi', 'shortNameEn', 'cityHi', 'cityEn',
+          'aartiSummaryHi', 'aartiSummaryEn', 'aartiSchedule', 'dressCodeHi', 'dressCodeEn',
+          'blackoutDates', 'seasonalNoteHi', 'seasonalNoteEn', 'active', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(templeId);
+    }
+
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(serviceId) && isValidTempleService(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(serviceId) && isValidTempleService(incoming()) && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'templeId', 'type', 'nameHi', 'nameEn', 'descriptionHi', 'descriptionEn',
+          'serviceFee', 'approxTempleOffering', 'depositPercent', 'dailyQuota', 'active', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(serviceId);
+    }
+
+    match /stays/{stayId} {
+      allow get: if isValidId(stayId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(stayId) && isValidStay(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(stayId) && isValidStay(incoming()) && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'templeId', 'tier', 'nameHi', 'nameEn', 'distanceTextHi', 'distanceTextEn',
+          'pricePerNight', 'satvikDining', 'active', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(stayId);
+    }
+
+    match /cabs/{cabId} {
+      allow get: if isValidId(cabId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(cabId) && isValidCab(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(cabId) && isValidCab(incoming()) && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'nameHi', 'nameEn', 'vehicleType', 'maxPassengers', 'flatRate', 'active', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(cabId);
+    }
+
+    match /packages/{packageId} {
+      allow get: if isValidId(packageId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(packageId) && isValidPackage(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(packageId) && isValidPackage(incoming()) && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'nameHi', 'nameEn', 'summaryHi', 'summaryEn', 'templeIds', 'daysCount', 'basePricePerPerson', 'active', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(packageId);
+    }
+
+    match /notices/{noticeId} {
+      allow get: if isValidId(noticeId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(noticeId) && isValidNotice(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(noticeId) && isValidNotice(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'templeId', 'category', 'titleHi', 'titleEn', 'bodyHi', 'bodyEn', 'dateLabel', 'active'
+        ]);
+      allow delete: if isAdmin() && isValidId(noticeId);
+    }
+
+    match /siteSettings/{settingId} {
+      allow get: if settingId == 'global';
+      allow list: if false;
+      allow create: if isAdmin() && settingId == 'global' && isValidSiteSettings(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && settingId == 'global' && isValidSiteSettings(incoming()) && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'helplineDisplay', 'helplineRaw', 'upiId', 'upiPayeeName', 'defaultDepositPercent',
+          'whatsappTemplateHi', 'whatsappTemplateEn', 'smsTemplateHi', 'smsTemplateEn', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Private PII bookings collection
+    match /bookings/{bookingRef} {
+      allow get: if isValidBookingRef(bookingRef) && (
+        isAdmin() || (isVerifiedUser() && 'ownerUid' in existing() && existing().ownerUid == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isVerifiedUser() && 'ownerUid' in existing() && existing().ownerUid == request.auth.uid);
+      allow create: if isValidBookingRef(bookingRef)
+        && isValidBooking(incoming())
+        && incoming().bookingRef == bookingRef
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().status == 'pending'
+        && incoming().paymentStatus in ['pending', 'awaiting_verification']
+        && (!('ownerUid' in incoming()) || (isSignedIn() && incoming().ownerUid == request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/bookingLookups/$(bookingRef));
+      allow update: if isAdmin()
+        && isValidBookingRef(bookingRef)
+        && isValidBooking(incoming())
+        && incoming().bookingRef == existing().bookingRef
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'paymentStatus', 'paymentReference', 'assignedSevak',
+          'assignedSevakPhone', 'adminNotes', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidBookingRef(bookingRef);
+    }
+
+    // Public non-PII exact-ID lookup companion collection (NO public list!)
+    match /bookingLookups/{bookingRef} {
+      allow get: if isValidBookingRef(bookingRef);
+      allow list: if isAdmin();
+      allow create: if isValidBookingRef(bookingRef)
+        && isValidBookingLookup(incoming())
+        && incoming().bookingRef == bookingRef
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().status == 'pending'
+        && incoming().paymentStatus in ['pending', 'awaiting_verification']
+        && existsAfter(/databases/$(database)/documents/bookings/$(bookingRef));
+      allow update: if isAdmin()
+        && isValidBookingRef(bookingRef)
+        && isValidBookingLookup(incoming())
+        && incoming().bookingRef == existing().bookingRef
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'paymentStatus', 'assignedSevak', 'assignedSevakPhone', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidBookingRef(bookingRef);
+    }
+
+    // Slot counters (public read for availability badges, admin write)
+    match /slotLocks/{slotKey} {
+      allow get: if isValidId(slotKey);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(slotKey) && isValidSlotLock(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(slotKey) && isValidSlotLock(incoming()) && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['bookedCount', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(slotKey);
+    }
+
+    // Admin role directory
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isBootstrapAdmin() || (isVerifiedUser() && request.auth.uid == uid));
+      allow list: if isBootstrapAdmin();
+      allow create: if isBootstrapAdmin() && isValidId(uid) && isValidAdminUser(incoming()) && incoming().createdAt == request.time;
+      allow update: if isBootstrapAdmin() && isValidId(uid) && isValidAdminUser(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role']);
+      allow delete: if isBootstrapAdmin() && isValidId(uid);
+    }
+  }
+}

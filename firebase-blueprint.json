@@ -1,0 +1,313 @@
+{
+  "entities": {
+    "LocalizedString": {
+      "title": "LocalizedString",
+      "description": "Bilingual Hindi and English text pair.",
+      "type": "object",
+      "properties": {
+        "hi": { "type": "string", "minLength": 0, "maxLength": 2000 },
+        "en": { "type": "string", "minLength": 0, "maxLength": 2000 }
+      },
+      "required": ["hi", "en"]
+    },
+    "CatalogTemple": {
+      "title": "CatalogTemple",
+      "description": "Admin-managed temple profile, aarti timings, rules, and blackout dates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 96 },
+        "nameHi": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "shortNameHi": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "shortNameEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cityHi": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cityEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "aartiSummaryHi": { "type": "string", "maxLength": 1200 },
+        "aartiSummaryEn": { "type": "string", "maxLength": 1200 },
+        "aartiSchedule": { "type": "array", "description": "Bounded seasonal aarti schedule entries (max 10)." },
+        "dressCodeHi": { "type": "string", "maxLength": 600 },
+        "dressCodeEn": { "type": "string", "maxLength": 600 },
+        "blackoutDates": { "type": "array", "description": "Up to 30 YYYY-MM-DD blackout dates." },
+        "seasonalNoteHi": { "type": "string", "maxLength": 400 },
+        "seasonalNoteEn": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameHi", "nameEn", "active", "updatedAt"]
+    },
+    "TempleService": {
+      "title": "TempleService",
+      "description": "Bookable darshan, pooja, itra, phool bangla, or bhog service for a temple.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "templeId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["darshan", "vip", "pooja", "itra", "phool_bangla", "bhog_prasad", "aarti"] },
+        "nameHi": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "descriptionHi": { "type": "string", "maxLength": 1200 },
+        "descriptionEn": { "type": "string", "maxLength": 1200 },
+        "serviceFee": { "type": "number" },
+        "approxTempleOffering": { "type": "number" },
+        "depositPercent": { "type": "number" },
+        "dailyQuota": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "templeId", "type", "nameHi", "nameEn", "serviceFee", "approxTempleOffering", "active", "updatedAt"]
+    },
+    "Stay": {
+      "title": "Stay",
+      "description": "Nearby VIP and boutique hotel listing managed by Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "templeId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tier": { "type": "string", "enum": ["budget", "comfort", "luxury", "vip"] },
+        "nameHi": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "distanceTextHi": { "type": "string", "maxLength": 120 },
+        "distanceTextEn": { "type": "string", "maxLength": 120 },
+        "pricePerNight": { "type": "number" },
+        "satvikDining": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "templeId", "tier", "nameHi", "nameEn", "pricePerNight", "active", "updatedAt"]
+    },
+    "CabOption": {
+      "title": "CabOption",
+      "description": "Airport, railway, or local transfer cab option.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameHi": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "vehicleType": { "type": "string", "enum": ["sedan", "suv", "tempo", "luxury"] },
+        "maxPassengers": { "type": "number" },
+        "flatRate": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameHi", "nameEn", "vehicleType", "maxPassengers", "flatRate", "active", "updatedAt"]
+    },
+    "YatraPackage": {
+      "title": "YatraPackage",
+      "description": "Curated multi-temple pilgrimage package combining darshan, stay, and transfers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nameHi": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "summaryHi": { "type": "string", "maxLength": 800 },
+        "summaryEn": { "type": "string", "maxLength": 800 },
+        "templeIds": { "type": "array", "description": "Up to 5 temple IDs included." },
+        "daysCount": { "type": "number" },
+        "basePricePerPerson": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nameHi", "nameEn", "templeIds", "daysCount", "basePricePerPerson", "active", "updatedAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Public festival alert, advisory, or temple update.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "templeId": { "type": "string", "maxLength": 64 },
+        "category": { "type": "string", "enum": ["advisory", "festival", "slot", "heritage"] },
+        "titleHi": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "bodyHi": { "type": "string", "maxLength": 1500 },
+        "bodyEn": { "type": "string", "maxLength": 1500 },
+        "dateLabel": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "titleHi", "titleEn", "active", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global platform helpline, UPI fallback, deposit percent, and editable message templates.",
+      "type": "object",
+      "properties": {
+        "helplineDisplay": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "helplineRaw": { "type": "string", "minLength": 6, "maxLength": 20, "pattern": "^[0-9]+$" },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "upiPayeeName": { "type": "string", "maxLength": 120 },
+        "defaultDepositPercent": { "type": "number" },
+        "whatsappTemplateHi": { "type": "string", "maxLength": 1500 },
+        "whatsappTemplateEn": { "type": "string", "maxLength": 1500 },
+        "smsTemplateHi": { "type": "string", "maxLength": 500 },
+        "smsTemplateEn": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["helplineDisplay", "helplineRaw", "defaultDepositPercent", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Private booking record containing devotee PII, itemized pricing, and payment details.",
+      "type": "object",
+      "properties": {
+        "bookingRef": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^TB-[0-9]{4}-[A-Z0-9]{6}$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "templeId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "templeNameHi": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "templeNameEn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "serviceId": { "type": "string", "maxLength": 80 },
+        "serviceNameHi": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "serviceNameEn": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "bookingType": { "type": "string", "enum": ["service", "package"] },
+        "packageId": { "type": "string", "maxLength": 80 },
+        "packageTempleIds": { "type": "array", "description": "Up to 5 temple IDs in a custom package." },
+        "stayId": { "type": "string", "maxLength": 80 },
+        "stayName": { "type": "string", "maxLength": 180 },
+        "nightsCount": { "type": "number" },
+        "cabId": { "type": "string", "maxLength": 80 },
+        "cabName": { "type": "string", "maxLength": 180 },
+        "yatraDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "timeSlot": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "devoteesCount": { "type": "number" },
+        "addonsSummary": { "type": "string", "maxLength": 400 },
+        "devoteeName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "devoteePhone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "devoteeEmail": { "type": "string", "maxLength": 120 },
+        "devoteeCity": { "type": "string", "maxLength": 120 },
+        "gotraNotes": { "type": "string", "maxLength": 400 },
+        "language": { "type": "string", "enum": ["hi", "en"] },
+        "serviceFeeTotal": { "type": "number" },
+        "templeOfferingEst": { "type": "number" },
+        "stayTotal": { "type": "number" },
+        "cabTotal": { "type": "number" },
+        "addonsTotal": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "depositAmount": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["razorpay", "upi_utr", "pay_later"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "awaiting_verification", "deposit_paid", "refunded"] },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "in_progress", "completed", "cancelled"] },
+        "assignedSevak": { "type": "string", "maxLength": 120 },
+        "assignedSevakPhone": { "type": "string", "maxLength": 20 },
+        "adminNotes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingRef", "templeId", "templeNameHi", "templeNameEn", "serviceNameHi", "serviceNameEn",
+        "bookingType", "yatraDate", "timeSlot", "devoteesCount", "devoteeName", "devoteePhone",
+        "language", "serviceFeeTotal", "templeOfferingEst", "stayTotal", "cabTotal", "addonsTotal",
+        "grandTotal", "depositAmount", "balanceDue", "paymentMethod", "paymentStatus", "status",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "BookingLookup": {
+      "title": "BookingLookup",
+      "description": "Public non-PII verification summary matched atomically with Bookings.",
+      "type": "object",
+      "properties": {
+        "bookingRef": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^TB-[0-9]{4}-[A-Z0-9]{6}$" },
+        "templeId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "templeNameHi": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "templeNameEn": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "serviceNameHi": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "serviceNameEn": { "type": "string", "minLength": 1, "maxLength": 220 },
+        "yatraDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "timeSlot": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "devoteesCount": { "type": "number" },
+        "maskedPhone": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "stayName": { "type": "string", "maxLength": 180 },
+        "cabName": { "type": "string", "maxLength": 180 },
+        "addonsSummary": { "type": "string", "maxLength": 400 },
+        "grandTotal": { "type": "number" },
+        "depositAmount": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["razorpay", "upi_utr", "pay_later"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "awaiting_verification", "deposit_paid", "refunded"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "in_progress", "completed", "cancelled"] },
+        "assignedSevak": { "type": "string", "maxLength": 120 },
+        "assignedSevakPhone": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingRef", "templeId", "templeNameHi", "templeNameEn", "serviceNameHi", "serviceNameEn",
+        "yatraDate", "timeSlot", "devoteesCount", "maskedPhone", "grandTotal", "depositAmount",
+        "balanceDue", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "SlotLock": {
+      "title": "SlotLock",
+      "description": "Lightweight slot capacity counter keyed by temple_date_slot.",
+      "type": "object",
+      "properties": {
+        "templeId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "yatraDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "timeSlot": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "bookedCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["templeId", "yatraDate", "timeSlot", "bookedCount", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin account entry for RBAC verification.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "coordinator"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/catalogTemples/{templeId}": {
+      "schema": { "$ref": "#/entities/CatalogTemple" },
+      "description": "Public read, admin write temple profiles and seasonal aarti schedules."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/TempleService" },
+      "description": "Public read, admin write facilitated services per temple."
+    },
+    "/stays/{stayId}": {
+      "schema": { "$ref": "#/entities/Stay" },
+      "description": "Public read, admin write VIP and boutique stays near the 5 temples."
+    },
+    "/cabs/{cabId}": {
+      "schema": { "$ref": "#/entities/CabOption" },
+      "description": "Public read, admin write cab and transfer options."
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/YatraPackage" },
+      "description": "Public read, admin write curated multi-temple packages."
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "Public read, admin write temple advisories and festival bulletins."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public read, admin write helpline, UPI fallback, and editable templates."
+    },
+    "/bookings/{bookingRef}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Private PII booking collection. Public create (validated pending), admin/owner read, admin update/delete."
+    },
+    "/bookingLookups/{bookingRef}": {
+      "schema": { "$ref": "#/entities/BookingLookup" },
+      "description": "Public non-PII booking verification summary. Atomic create with bookings, exact-ID public get, no public list."
+    },
+    "/slotLocks/{slotKey}": {
+      "schema": { "$ref": "#/entities/SlotLock" },
+      "description": "Public read slot counts for availability display, admin write."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role documents readable by owner/admin, writable by bootstrap super admin only."
+    }
+  }
+}

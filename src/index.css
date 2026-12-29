@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --color-maroon-900: #4A1220;
+  --color-maroon-800: #651C32;
+  --color-maroon-700: #7C243E;
+  --color-gold-500: #C5A059;
+  --color-gold-400: #D4AF37;
+}
+
+/* Devanagari typography optimization: prevent matra clipping */
+:lang(hi) {
+  font-family: "Noto Sans Devanagari", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+:lang(hi) h1,
+:lang(hi) h2,
+:lang(hi) h3,
+:lang(hi) .font-heading {
+  font-family: "Noto Serif Devanagari", Georgia, serif;
+  line-height: 1.45;
+}
+
+:lang(en) h1,
+:lang(en) h2,
+:lang(en) h3,
+:lang(en) .font-heading {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.bg-warm-canvas {
+  background-color: #FAF8F5;
+}
+
+.dark .bg-warm-canvas {
+  background-color: #120D10;
+}
+
+/* Subtle hairline borders & smooth transitions */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Dedicated print layout: only the active E-Ticket / Invoice sheet prints */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #1c1917 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #1c1917 !important;
+  }
+}
+
+.print-only-sheet {
+  display: none;
+}

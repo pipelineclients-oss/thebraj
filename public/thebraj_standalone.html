@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divya Yatra (दिव्य यात्रा) — 5 Sacred Temples Darshan & Pooja Facilitation</title>
+  <meta name="description" content="Independent facilitation service for Mahakaleshwar, Banke Bihari, Khatu Shyam Ji, Sanwariya Seth, and Kashi Vishwanath. Normal darshan, VIP assistance, Rudrabhishek, Itra seva, Phool Bangla, and prasad coordination." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            maroon: { 800: '#651C32', 900: '#4A1220' },
+            amber: { 500: '#F59E0B', 600: '#D97706' }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Noto Serif Devanagari"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :lang(hi) { font-family: "Noto Sans Devanagari", system-ui, sans-serif; line-height: 1.6; }
+    :lang(hi) h1, :lang(hi) h2, :lang(hi) h3 { font-family: "Noto Serif Devanagari", Georgia, serif; line-height: 1.4; }
+    .bg-warm-canvas { background-color: #FAF8F5; }
+    .dark .bg-warm-canvas { background-color: #120D10; }
+  </style>
+</head>
+<body class="bg-warm-canvas text-stone-900 antialiased dark:text-stone-100 min-h-screen flex flex-col">
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <header class="sticky top-0 z-40 w-full border-b border-amber-900/10 bg-[#FAF8F5]/95 backdrop-blur-md dark:border-amber-100/10 dark:bg-[#120D10]/95">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      
+      <!-- Brand Logo -->
+      <a href="javascript:showPage(1)" class="flex items-center gap-2.5 text-left shrink-0">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-[#651C32] to-[#8E2847] text-amber-300 shadow-xs">
+          ✨
+        </div>
+        <div>
+          <span class="font-serif text-xl font-bold tracking-tight text-[#651C32] dark:text-amber-200">
+            <span class="lang-hi">दिव्य यात्रा</span>
+            <span class="lang-en hidden">Divya Yatra</span>
+          </span>
+          <span class="block text-[10px] text-stone-500 font-medium">
+            <span class="lang-hi">५ पावन धाम दर्शन सेवा</span>
+            <span class="lang-en hidden">5 Temples Facilitation</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- 3 Main Page Tabs -->
+      <nav class="hidden md:flex items-center gap-1.5 p-1 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-xs font-bold">
+        <button id="navTab1" onclick="showPage(1)" class="rounded-lg px-3.5 py-1.5 bg-[#651C32] text-amber-100 shadow-xs">
+          <span class="lang-hi">१. होम व ५ धाम</span>
+          <span class="lang-en hidden">1. Home & 5 Temples</span>
+        </button>
+        <button id="navTab2" onclick="showPage(2)" class="rounded-lg px-3.5 py-1.5 text-stone-600 hover:text-stone-900 dark:text-stone-300">
+          <span class="lang-hi">२. सभी सेवाएँ व बुकिंग</span>
+          <span class="lang-en hidden">2. Services & Booking</span>
+        </button>
+        <button id="navTab3" onclick="showPage(3)" class="rounded-lg px-3.5 py-1.5 text-stone-600 hover:text-stone-900 dark:text-stone-300">
+          <span class="lang-hi">३. आरती समय व ई-रसीद</span>
+          <span class="lang-en hidden">3. Timings & E-Receipt</span>
+        </button>
+      </nav>
+
+      <!-- Action Utilities -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        
+        <!-- Phone Helpline -->
+        <a href="tel:+919792906832" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-900/15 bg-white dark:bg-stone-900 text-xs font-bold text-[#651C32] dark:text-amber-300">
+          📞 <span class="font-mono">+91 9792906832</span>
+        </a>
+
+        <!-- WhatsApp Direct -->
+        <a href="https://wa.me/919792906832?text=Namaste!%20I%20would%20like%20to%20book%20temple%20darshan%20service." target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs">
+          💬 <span class="hidden sm:inline">WhatsApp</span>
+        </a>
+
+        <!-- Language Switcher -->
+        <div class="flex items-center rounded-lg border border-amber-900/15 bg-white p-0.5 text-xs font-semibold dark:border-stone-800 dark:bg-stone-900">
+          <button id="btnLangHi" onclick="setLang('hi')" class="rounded-md bg-[#651C32] text-amber-100 px-2 py-1 text-[11px]">हिंदी</button>
+          <button id="btnLangEn" onclick="setLang('en')" class="rounded-md text-stone-600 px-2 py-1 text-[11px] dark:text-stone-400">EN</button>
+        </div>
+
+        <!-- Audio Bell -->
+        <button onclick="ringBell()" title="Temple Bell" class="h-8 w-8 flex items-center justify-center rounded-lg border border-amber-900/10 text-stone-600 dark:border-stone-800 dark:text-stone-300">
+          🔔
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= MANDATORY STATUTORY NOTICE ================= -->
+  <aside class="w-full border-y border-amber-900/10 bg-amber-50/90 px-4 py-2.5 text-xs text-amber-950 dark:border-amber-400/10 dark:bg-amber-950/25 dark:text-amber-200">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2">
+      <p class="leading-relaxed">
+        <strong>
+          <span class="lang-hi">वैधानिक सूचना: </span>
+          <span class="lang-en hidden">Statutory Notice: </span>
+        </strong>
+        <span class="lang-hi">यह एक स्वतंत्र सुविधा सेवा है, मंदिर की आधिकारिक वेबसाइट नहीं। दर्शन/सेवा की अंतिम पुष्टि मंदिर ट्रस्ट के नियमों और उपलब्धता पर निर्भर है।</span>
+        <span class="lang-en hidden">Independent facilitation service. Not the official temple website. Final darshan/seva confirmation depends on temple trust rules and availability.</span>
+      </p>
+      <span class="font-mono font-bold text-amber-900 dark:text-amber-300 shrink-0">📞 +91 9792906832</span>
+    </div>
+  </aside>
+
+  <!-- ================= PAGE 1: HOME & 5 TEMPLES ================= -->
+  <div id="page1" class="page-container">
+    
+    <!-- Hero Banner -->
+    <section class="relative min-h-[65vh] flex flex-col justify-between overflow-hidden bg-stone-950 text-white p-6 sm:p-12 lg:p-16">
+      <div class="max-w-3xl my-auto">
+        <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-black/40 px-3.5 py-1 text-xs font-semibold text-amber-300 mb-4">
+          ✨ <span class="lang-hi">५ प्रमुख पावन धाम — स्वतंत्र दर्शन, पूजन व सेवक सहायता</span>
+          <span class="lang-en hidden">5 Sacred Temples — Dedicated Darshan & Seva Facilitation</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+          <span class="lang-hi">दिव्य अनुभूति। पावन तीर्थ दर्शन।</span>
+          <span class="lang-en hidden">Experience the Divine. Sacred Pilgrimage.</span>
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-stone-200 leading-relaxed max-w-2xl">
+          <span class="lang-hi">महाकालेश्वर (उज्जैन), बांके बिहारी (वृंदावन), खाटू श्याम जी (राजस्थान), सांवलिया सेठ (मंडफिया) एवं काशी विश्वनाथ (वाराणसी) में सुगम दर्शन, वीआईपी सहायता, रुद्राभिषेक, इत्र सेवा, फूल बंगला व प्रसाद व्यवस्था।</span>
+          <span class="lang-en hidden">Normal darshan, VIP assistance, Vedic Rudrabhishek, Itra seva, Phool Bangla, and prasad management at Mahakaleshwar, Banke Bihari, Khatu Shyam Ji, Sanwariya Seth, and Kashi Vishwanath.</span>
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <button onclick="showPage(2)" class="rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-xs sm:text-sm px-6 py-3 shadow-lg">
+            <span class="lang-hi">सभी सेवाएँ व अग्रिम बुकिंग (पृष्ठ २) →</span>
+            <span class="lang-en hidden">Explore Services & Book (Page 2) →</span>
+          </button>
+          <button onclick="showPage(3)" class="rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm px-5 py-3">
+            <span class="lang-hi">दैनिक आरती समय (पृष्ठ ३)</span>
+            <span class="lang-en hidden">Aarti Timings (Page 3)</span>
+          </button>
+          <a href="https://wa.me/919792906832?text=Namaste!%20I%20would%20like%20to%20book%20temple%20darshan%20service." target="_blank" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-5 py-3">
+            💬 WhatsApp: +91 9792906832
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Temples Spotlight Cards -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#651C32] dark:text-amber-200">
+          <span class="lang-hi">५ पावन धाम — दर्शन, पूजन व सेवक सुविधा</span>
+          <span class="lang-en hidden">5 Sacred Temples Facilitation</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-1">
+          <span class="lang-hi">प्रत्येक मंदिर में सामान्य दर्शन, वीआईपी कतार, रुद्राभिषेक, इत्र सेवा व प्रसाद व्यवस्था</span>
+          <span class="lang-en hidden">Normal darshan, VIP passes, Rudrabhishek, Itra seva, and prasad coordination</span>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Temple 1: Mahakaleshwar -->
+        <div class="rounded-2xl border border-amber-900/15 bg-white dark:bg-stone-900 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center text-xs font-bold text-amber-700 dark:text-amber-400">
+              <span>उज्जैन, मध्य प्रदेश (MP)</span>
+              <span>₹350 से प्रारंभ</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-stone-100 mt-2">
+              <span class="lang-hi">श्री महाकालेश्वर ज्योतिर्लिंग</span>
+              <span class="lang-en hidden">Shri Mahakaleshwar Jyotirlinga</span>
+            </h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300 mt-2">
+              <span class="lang-hi">द्वादश ज्योतिर्लिंगों में एकमात्र दक्षिणमुखी स्वयंभू ज्योतिर्लिंग। भस्म आरती, शीघ्र दर्शन प्रोटोकॉल व रुद्राभिषेक।</span>
+              <span class="lang-en hidden">South-facing Jyotirlinga. Bhasma Aarti guidance, fast-track escort, and Vedic Rudrabhishek.</span>
+            </p>
+            <div className="mt-3 text-[11px] text-stone-500">
+              • प्रातः ०४:०० AM भस्म आरती • ₹२५० प्रोटोकॉल टोकन सहायता
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-stone-100 dark:border-stone-800 flex gap-2">
+            <button onclick="openTempleServices('mahakaleshwar')" class="flex-1 py-2 rounded-xl bg-[#651C32] text-white text-xs font-bold">
+              <span class="lang-hi">सेवाएँ देखें व बुक करें</span>
+              <span class="lang-en hidden">View Services</span>
+            </button>
+            <button onclick="showPage(3)" class="px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold">
+              🕒
+            </button>
+          </div>
+        </div>
+
+        <!-- Temple 2: Banke Bihari -->
+        <div class="rounded-2xl border border-amber-900/15 bg-white dark:bg-stone-900 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center text-xs font-bold text-amber-700 dark:text-amber-400">
+              <span>वृंदावन, उत्तर प्रदेश (UP)</span>
+              <span>₹450 से प्रारंभ</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-stone-100 mt-2">
+              <span class="lang-hi">श्री बांके बिहारी मंदिर</span>
+              <span class="lang-en hidden">Shri Banke Bihari Temple</span>
+            </h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300 mt-2">
+              <span class="lang-hi">स्वामी हरिदास जी की साधना से प्रकट श्यामसुंदर। भीड़ नियंत्रण सेवक सुरक्षा, फूल बंगला सेवा व इत्र सेवा।</span>
+              <span class="lang-en hidden">Manifested deity in Vrindavan. Crowd-safe sevak escort, exclusive Phool Bangla, and Braj attar seva.</span>
+            </p>
+            <div className="mt-3 text-[11px] text-stone-500">
+              • शृंगार व राजभोग आरती • बंदरों से सुरक्षा थैली
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-stone-100 dark:border-stone-800 flex gap-2">
+            <button onclick="openTempleServices('bankebihari')" class="flex-1 py-2 rounded-xl bg-[#651C32] text-white text-xs font-bold">
+              <span class="lang-hi">सेवाएँ देखें व बुक करें</span>
+              <span class="lang-en hidden">View Services</span>
+            </button>
+            <button onclick="showPage(3)" class="px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold">
+              🕒
+            </button>
+          </div>
+        </div>
+
+        <!-- Temple 3: Khatu Shyam Ji -->
+        <div class="rounded-2xl border border-amber-900/15 bg-white dark:bg-stone-900 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center text-xs font-bold text-amber-700 dark:text-amber-400">
+              <span>खाटू धाम, राजस्थान (RJ)</span>
+              <span>₹350 से प्रारंभ</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-stone-100 mt-2">
+              <span class="lang-hi">श्री खाटू श्याम जी मंदिर</span>
+              <span class="lang-en hidden">Shri Khatu Shyam Ji Temple</span>
+            </h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300 mt-2">
+              <span class="lang-hi">हारे का सहारा, बाबा श्याम हमारा। निशान यात्रा व अर्पण, छप्पन भोग सेवा एवं विशेष दर्शन सहायता।</span>
+              <span class="lang-en hidden">Supreme divine sustainer. Sacred Nishan flag yatra, grand Chhappan Bhog, and queue escort.</span>
+            </p>
+            <div className="mt-3 text-[11px] text-stone-500">
+              • मंगला व शृंगार आरती • मोरछड़ी आशीर्वाद
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-stone-100 dark:border-stone-800 flex gap-2">
+            <button onclick="openTempleServices('khatushyam')" class="flex-1 py-2 rounded-xl bg-[#651C32] text-white text-xs font-bold">
+              <span class="lang-hi">सेवाएँ देखें व बुक करें</span>
+              <span class="lang-en hidden">View Services</span>
+            </button>
+            <button onclick="showPage(3)" class="px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold">
+              🕒
+            </button>
+          </div>
+        </div>
+
+        <!-- Temple 4: Sanwariya Seth -->
+        <div class="rounded-2xl border border-amber-900/15 bg-white dark:bg-stone-900 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center text-xs font-bold text-amber-700 dark:text-amber-400">
+              <span>मंडफिया, चित्तौड़गढ़ (RJ)</span>
+              <span>₹300 से प्रारंभ</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-stone-100 mt-2">
+              <span class="lang-hi">श्री सांवलिया सेठ मंदिर</span>
+              <span class="lang-en hidden">Shri Sanwariya Seth Temple</span>
+            </h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300 mt-2">
+              <span class="lang-hi">व्यापार एवं जीवन के ईश्वरीय साझेदार। व्यापार वृद्धि संकल्प पूजन, केसर-इत्र सेवा व देशी घी पेड़ा भोग।</span>
+              <span class="lang-en hidden">Divine custodian of trade. Business prosperity sankalp pooja, saffron itra seva, and pure ghee prasad.</span>
+            </p>
+            <div className="mt-3 text-[11px] text-stone-500">
+              • राजसी शृंगार व राजभोग • चांदी सिक्का पूजन
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-stone-100 dark:border-stone-800 flex gap-2">
+            <button onclick="openTempleServices('sanwariyaseth')" class="flex-1 py-2 rounded-xl bg-[#651C32] text-white text-xs font-bold">
+              <span class="lang-hi">सेवाएँ देखें व बुक करें</span>
+              <span class="lang-en hidden">View Services</span>
+            </button>
+            <button onclick="showPage(3)" class="px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold">
+              🕒
+            </button>
+          </div>
+        </div>
+
+        <!-- Temple 5: Kashi Vishwanath -->
+        <div class="rounded-2xl border border-amber-900/15 bg-white dark:bg-stone-900 p-6 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center text-xs font-bold text-amber-700 dark:text-amber-400">
+              <span>वाराणसी, उत्तर प्रदेश (UP)</span>
+              <span>₹350 से प्रारंभ</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-stone-100 mt-2">
+              <span class="lang-hi">श्री काशी विश्वनाथ मंदिर</span>
+              <span class="lang-en hidden">Shri Kashi Vishwanath Temple</span>
+            </h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300 mt-2">
+              <span class="lang-hi">मोक्ष की शाश्वत नगरी में स्थित ज्योतिर्लिंग। सुगम दर्शन प्रोटोकॉल, गंगा-रुद्राभिषेक व सप्तर्षि आरती।</span>
+              <span class="lang-en hidden">Supreme Moksha-giving Jyotirlinga. Sugam Darshan pass assistance, Ganga-Rudrabhishek, and aarti.</span>
+            </p>
+            <div className="mt-3 text-[11px] text-stone-500">
+              • ललिता घाट कॉरिडोर प्रवेश • गंगाजल पात्र व पेड़ा
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-stone-100 dark:border-stone-800 flex gap-2">
+            <button onclick="openTempleServices('kashivishwanath')" class="flex-1 py-2 rounded-xl bg-[#651C32] text-white text-xs font-bold">
+              <span class="lang-hi">सेवाएँ देखें व बुक करें</span>
+              <span class="lang-en hidden">View Services</span>
+            </button>
+            <button onclick="showPage(3)" class="px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold">
+              🕒
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct Contact Card -->
+        <div class="rounded-2xl border border-amber-900/20 bg-gradient-to-br from-[#651C32] to-[#451120] p-6 text-white shadow-md flex flex-col justify-between">
+          <div>
+            <div class="text-2xl mb-2">📞</div>
+            <h3 class="font-serif text-xl font-bold text-amber-200">
+              <span class="lang-hi">२४x७ तीर्थ सहायता व बुकिंग</span>
+              <span class="lang-en hidden">24x7 Direct Booking Desk</span>
+            </h3>
+            <p class="text-xs text-stone-200 mt-2 leading-relaxed">
+              <span class="lang-hi">तत्काल वीआईपी पास, वरिष्ठ नागरिकों हेतु व्हीलचेयर व निजी वाहन व्यवस्था के लिए सीधे संपर्क करें।</span>
+              <span class="lang-en hidden">Call or WhatsApp directly for urgent VIP passes, wheelchair escorts, or pooja coordination.</span>
+            </p>
+            <div class="mt-4 pt-3 border-t border-white/20 font-mono text-base font-bold text-amber-300">
+              +91 9792906832
+            </div>
+          </div>
+          <div class="mt-6 flex flex-col gap-2">
+            <a href="tel:+919792906832" class="py-2.5 rounded-xl bg-amber-400 text-stone-950 text-center font-bold text-xs">
+              कॉल करें: +91 9792906832
+            </a>
+            <a href="https://wa.me/919792906832?text=Namaste!%20I%20would%20like%20to%20book%20temple%20darshan%20service." target="_blank" class="py-2 rounded-xl bg-emerald-600 text-white text-center font-bold text-xs">
+              WhatsApp संदेश भेजें
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= PAGE 2: ALL SERVICES & ADVANCE BOOKING ================= -->
+  <div id="page2" class="page-container hidden">
+    <section class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#651C32] dark:text-amber-200">
+          <span class="lang-hi">विस्तृत सेवा सूची एवं अग्रिम आरक्षण डेस्क</span>
+          <span class="lang-en hidden">Temple Services & Advance Booking Desk</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-2">
+          <span class="lang-hi">सामान्य दर्शन, वीआईपी दर्शन, रुद्राभिषेक/पूजन, इत्र सेवा, फूल बंगला व प्रसाद सेवा का संपूर्ण पारदर्शी शुल्क विवरण।</span>
+          <span class="lang-en hidden">Full details for normal darshan, VIP assistance, pooja, itra seva, phool bangla, and aarti-bhog-prasad.</span>
+        </p>
+      </div>
+
+      <!-- Advance Booking Calculator Card -->
+      <div class="rounded-2xl border border-amber-900/15 bg-white dark:bg-stone-900 p-6 sm:p-8 shadow-sm mb-10 max-w-4xl mx-auto">
+        <h3 class="font-serif text-xl font-bold text-stone-900 dark:text-stone-100 pb-3 border-b border-stone-200 dark:border-stone-800">
+          <span class="lang-hi">अग्रिम दर्शन व सेवा आरक्षण प्रपत्र</span>
+          <span class="lang-en hidden">Advance Booking Form & Fee Calculator</span>
+        </h3>
+
+        <form id="advanceForm" onsubmit="submitBooking(event)" class="mt-6 space-y-4 text-xs sm:text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-bold text-stone-700 dark:text-stone-300 mb-1">१. मंदिर चुनें (Temple):</label>
+              <select id="selTemple" onchange="updateCalc()" class="w-full p-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800">
+                <option value="mahakaleshwar">श्री महाकालेश्वर, उज्जैन (MP)</option>
+                <option value="bankebihari">श्री बांके बिहारी, वृंदावन (UP)</option>
+                <option value="khatushyam">श्री खाटू श्याम जी (राजस्थान)</option>
+                <option value="sanwariyaseth">श्री सांवलिया सेठ, मंडफिया (राजस्थान)</option>
+                <option value="kashivishwanath">श्री काशी विश्वनाथ, वाराणसी (UP)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-bold text-stone-700 dark:text-stone-300 mb-1">२. सेवा प्रकार (Service):</label>
+              <select id="selService" onchange="updateCalc()" class="w-full p-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800">
+                <option value="normal" data-fee="350" data-offering="0">सामान्य दर्शन सहायता (Normal Darshan Escort)</option>
+                <option value="vip" data-fee="750" data-offering="250">वीआईपी / विशेष दर्शन सहायता (VIP Protocol)</option>
+                <option value="pooja" data-fee="2100" data-offering="1500">पूजन बुकिंग: रुद्राभिषेक / अभिषेक (Pooja & Abhishek)</option>
+                <option value="itra" data-fee="800" data-offering="400">इत्र सेवा बुकिंग (Itra / Attar Seva)</option>
+                <option value="phool" data-fee="3500" data-offering="10000">फूल बंगला सेवा (Phool Bangla Seva)</option>
+                <option value="bhog" data-fee="950" data-offering="600">आरती, भोग, प्रसाद सेवा (Aarti & Mahaprasad)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block font-bold text-stone-700 dark:text-stone-300 mb-1">३. दर्शन तिथि (Yatra Date):</label>
+              <input type="date" id="inputDate" required class="w-full p-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800" />
+            </div>
+
+            <div>
+              <label class="block font-bold text-stone-700 dark:text-stone-300 mb-1">४. समय स्लॉट (Time Slot):</label>
+              <select id="selSlot" class="w-full p-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800">
+                <option value="Morning">प्रातःकालीन आरती (06:00 - 11:00 AM)</option>
+                <option value="Noon">मध्याह्न / राजभोग (11:00 AM - 03:00 PM)</option>
+                <option value="Evening">संध्या आरती (05:00 - 09:00 PM)</option>
+                <option value="Predawn">भस्म / मंगला आरती (03:00 - 06:00 AM)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-bold text-stone-700 dark:text-stone-300 mb-1">५. कुल श्रद्धालु (Devotees):</label>
+              <input type="number" id="inputDevotees" min="1" max="25" value="2" onchange="updateCalc()" class="w-full p-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800" />
+            </div>
+          </div>
+
+          <!-- Add-ons -->
+          <div class="pt-2">
+            <label class="block font-bold text-stone-700 dark:text-stone-300 mb-2">अतिरिक्त सुविधाएँ (Add-ons):</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 cursor-pointer">
+                <input type="checkbox" id="chkCab" onchange="updateCalc()" class="h-4 w-4" />
+                <span>निजी एसी कैब पिकअप/ड्रॉप (+₹१२००)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 cursor-pointer">
+                <input type="checkbox" id="chkWheelchair" onchange="updateCalc()" class="h-4 w-4" />
+                <span>वरिष्ठ नागरिक व्हीलचेयर व सेवक (+₹४५०)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 cursor-pointer">
+                <input type="checkbox" id="chkSankalp" onchange="updateCalc()" class="h-4 w-4" />
+                <span>वैदिक संकल्प व चांदी सिक्का (+₹७५०)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 cursor-pointer">
+                <input type="checkbox" id="chkCourier" onchange="updateCalc()" class="h-4 w-4" />
+                <span>प्रसाद स्पीड पोस्ट कूरियर (+₹३५०)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Devotee Contact -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div>
+              <label class="block font-bold text-stone-700 dark:text-stone-300 mb-1">यजमान का नाम:</label>
+              <input type="text" id="devoteeName" placeholder="आपका पूरा नाम" required class="w-full p-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800" />
+            </div>
+            <div>
+              <label class="block font-bold text-stone-700 dark:text-stone-300 mb-1">व्हाट्सएप / मोबाइल नंबर:</label>
+              <input type="tel" id="devoteePhone" placeholder="+91 9792906832" required class="w-full p-2.5 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800" />
+            </div>
+          </div>
+
+          <!-- Live Price Display -->
+          <div class="mt-4 p-4 rounded-xl bg-amber-50 dark:bg-stone-800 border border-amber-900/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>
+              <span class="text-xs text-stone-500 block">पारदर्शी शुल्क विभाजन:</span>
+              <span id="feeBreakdownText" class="text-xs font-medium text-stone-700 dark:text-stone-300">
+                सुविधा शुल्क: ₹700 + मंदिर दान अनुमान: ₹0
+              </span>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-stone-500 block">अनुमानित कुल राशि:</span>
+              <span id="grandTotalText" class="text-xl font-bold text-[#651C32] dark:text-amber-300">
+                ₹700
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-4 flex flex-col sm:flex-row gap-3">
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md">
+              💬 व्हाट्सएप पर अग्रिम बुकिंग भेजें (+91 9792906832)
+            </button>
+            <a href="tel:+919792906832" class="py-3 px-6 rounded-xl border border-[#651C32] text-[#651C32] dark:border-amber-300 dark:text-amber-300 text-center font-bold text-sm">
+              📞 तत्काल कॉल करें
+            </a>
+          </div>
+        </form>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- ================= PAGE 3: AARTI TIMINGS, RULES & E-RECEIPT ================= -->
+  <div id="page3" class="page-container hidden">
+    <section class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#651C32] dark:text-amber-200">
+          <span class="lang-hi">दैनिक आरती समय सारिणी एवं नियम</span>
+          <span class="lang-en hidden">Official Daily Aarti Timings & Regulations</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-2">
+          <span class="lang-hi">५ प्रमुख मंदिरों की ग्रीष्म व शीतकालीन आरती का प्रामाणिक समय, पोशाक नियम एवं ई-रसीद सत्यापन।</span>
+          <span class="lang-en hidden">Authentic daily aarti timings, dress codes, luggage protocols, and verification desk.</span>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Mahakaleshwar Schedule -->
+        <div class="rounded-2xl border border-amber-900/15 bg-white dark:bg-stone-900 p-6 shadow-xs">
+          <h3 class="font-serif text-lg font-bold text-stone-900 dark:text-stone-100 pb-2 border-b border-stone-200 dark:border-stone-800">
+            श्री महाकालेश्वर, उज्जैन (Aarti Schedule)
+          </h3>
+          <div class="mt-4 space-y-2.5 text-xs">
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">भस्म आरती (विशेष अनुमति):</span>
+              <span class="font-mono text-amber-700 dark:text-amber-300 font-bold">04:00 AM - 06:00 AM</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">नैवेद्य आरती (दध्योदक):</span>
+              <span class="font-mono font-bold">10:30 AM - 11:30 AM</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">संध्या आरती:</span>
+              <span class="font-mono font-bold">05:00 PM - 05:45 PM</span>
+            </div>
+            <div class="flex justify-between py-1.5">
+              <span class="font-semibold">शयन आरती:</span>
+              <span class="font-mono font-bold">10:30 PM - 11:00 PM</span>
+            </div>
+          </div>
+          <p class="mt-3 text-[11px] text-stone-500">
+            • <strong>ड्रेस कोड:</strong> पुरुषों हेतु सोला धोती, महिलाओं हेतु साड़ी अनिवार्य।
+          </p>
+        </div>
+
+        <!-- Banke Bihari Schedule -->
+        <div class="rounded-2xl border border-amber-900/15 bg-white dark:bg-stone-900 p-6 shadow-xs">
+          <h3 class="font-serif text-lg font-bold text-stone-900 dark:text-stone-100 pb-2 border-b border-stone-200 dark:border-stone-800">
+            श्री बांके बिहारी, वृंदावन (Aarti Schedule)
+          </h3>
+          <div class="mt-4 space-y-2.5 text-xs">
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">शृंगार आरती:</span>
+              <span class="font-mono text-amber-700 dark:text-amber-300 font-bold">07:45 AM (ग्रीष्म) / 08:45 AM (शीत)</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">राजभोग आरती:</span>
+              <span class="font-mono font-bold">11:55 AM (ग्रीष्म) / 12:55 PM (शीत)</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">उत्थापन दर्शन:</span>
+              <span class="font-mono font-bold">05:30 PM (ग्रीष्म) / 04:30 PM (शीत)</span>
+            </div>
+            <div class="flex justify-between py-1.5">
+              <span class="font-semibold">शयन आरती:</span>
+              <span class="font-mono font-bold">09:25 PM (ग्रीष्म) / 08:25 PM (शीत)</span>
+            </div>
+          </div>
+          <p class="mt-3 text-[11px] text-stone-500">
+            • <strong>विशेष नियम:</strong> घंटी या शंख वर्जित; चश्मे-मोबाइल बंदरों से सुरक्षित रखें।
+          </p>
+        </div>
+
+        <!-- Khatu Shyam Ji Schedule -->
+        <div class="rounded-2xl border border-amber-900/15 bg-white dark:bg-stone-900 p-6 shadow-xs">
+          <h3 class="font-serif text-lg font-bold text-stone-900 dark:text-stone-100 pb-2 border-b border-stone-200 dark:border-stone-800">
+            श्री खाटू श्याम जी, सीकर (Aarti Schedule)
+          </h3>
+          <div class="mt-4 space-y-2.5 text-xs">
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">मंगला आरती:</span>
+              <span class="font-mono text-amber-700 dark:text-amber-300 font-bold">04:30 AM (ग्रीष्म) / 05:30 AM (शीत)</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">शृंगार आरती:</span>
+              <span class="font-mono font-bold">08:00 AM</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">भोग आरती:</span>
+              <span class="font-mono font-bold">12:30 PM</span>
+            </div>
+            <div class="flex justify-between py-1.5">
+              <span class="font-semibold">संध्या व शयन आरती:</span>
+              <span class="font-mono font-bold">06:30 PM व 09:00 PM</span>
+            </div>
+          </div>
+          <p class="mt-3 text-[11px] text-stone-500">
+            • <strong>निशान नियम:</strong> तोरण द्वार से पदयात्रा कतार; प्लास्टिक थैलियां वर्जित।
+          </p>
+        </div>
+
+        <!-- Kashi Vishwanath & Sanwariya Seth -->
+        <div class="rounded-2xl border border-amber-900/15 bg-white dark:bg-stone-900 p-6 shadow-xs">
+          <h3 class="font-serif text-lg font-bold text-stone-900 dark:text-stone-100 pb-2 border-b border-stone-200 dark:border-stone-800">
+            श्री काशी विश्वनाथ व सांवलिया सेठ (Aarti Schedule)
+          </h3>
+          <div class="mt-4 space-y-2.5 text-xs">
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">काशी मंगला आरती:</span>
+              <span class="font-mono text-amber-700 dark:text-amber-300 font-bold">03:00 AM - 04:00 AM</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">काशी सप्तर्षि आरती:</span>
+              <span class="font-mono font-bold">07:00 PM - 08:30 PM</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-stone-100 dark:border-stone-800">
+              <span class="font-semibold">सांवलिया सेठ मंगला:</span>
+              <span class="font-mono font-bold">05:15 AM</span>
+            </div>
+            <div class="flex justify-between py-1.5">
+              <span class="font-semibold">सांवलिया सेठ राजभोग:</span>
+              <span class="font-mono font-bold">12:00 PM</span>
+            </div>
+          </div>
+          <p class="mt-3 text-[11px] text-stone-500">
+            • <strong>हेल्पलाइन:</strong> तत्काल दर्शन सहायता हेतु कॉल करें: <strong>+91 9792906832</strong>
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-amber-900/15 bg-stone-950 py-10 text-stone-400 mt-auto text-xs">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-serif text-white font-bold text-base">Divya Yatra (दिव्य यात्रा)</p>
+        <p class="text-stone-500 mt-1">५ पावन धाम स्वतंत्र दर्शन एवं पूजन सुविधा | Helpline: +91 9792906832</p>
+      </div>
+      <div class="flex gap-4">
+        <button onclick="showPage(1)" class="hover:text-white">पृष्ठ १: धाम</button>
+        <button onclick="showPage(2)" class="hover:text-white">पृष्ठ २: सेवाएँ</button>
+        <button onclick="showPage(3)" class="hover:text-white">पृष्ठ ३: आरती समय</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      if (lang === 'en') {
+        document.querySelectorAll('.lang-hi').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.lang-en').forEach(el => el.classList.remove('hidden'));
+        document.getElementById('btnLangHi').className = 'rounded-md text-stone-600 px-2 py-1 text-[11px]';
+        document.getElementById('btnLangEn').className = 'rounded-md bg-[#651C32] text-amber-100 px-2 py-1 text-[11px]';
+        document.documentElement.lang = 'en';
+      } else {
+        document.querySelectorAll('.lang-en').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.lang-hi').forEach(el => el.classList.remove('hidden'));
+        document.getElementById('btnLangEn').className = 'rounded-md text-stone-600 px-2 py-1 text-[11px]';
+        document.getElementById('btnLangHi').className = 'rounded-md bg-[#651C32] text-amber-100 px-2 py-1 text-[11px]';
+        document.documentElement.lang = 'hi';
+      }
+    }
+
+    function showPage(pageNo) {
+      document.querySelectorAll('.page-container').forEach(el => el.classList.add('hidden'));
+      document.getElementById('page' + pageNo).classList.remove('hidden');
+
+      [1, 2, 3].forEach(n => {
+        const tab = document.getElementById('navTab' + n);
+        if (tab) {
+          if (n === pageNo) {
+            tab.className = 'rounded-lg px-3.5 py-1.5 bg-[#651C32] text-amber-100 shadow-xs';
+          } else {
+            tab.className = 'rounded-lg px-3.5 py-1.5 text-stone-600 hover:text-stone-900 dark:text-stone-300';
+          }
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openTempleServices(templeId) {
+      showPage(2);
+      const sel = document.getElementById('selTemple');
+      if (sel) {
+        sel.value = templeId;
+        updateCalc();
+      }
+    }
+
+    function updateCalc() {
+      const sel = document.getElementById('selService');
+      const opt = sel.options[sel.selectedIndex];
+      const fee = parseInt(opt.getAttribute('data-fee') || '350', 10);
+      const offering = parseInt(opt.getAttribute('data-offering') || '0', 10);
+      const devotees = parseInt(document.getElementById('inputDevotees').value || '1', 10);
+
+      let addCost = 0;
+      if (document.getElementById('chkCab').checked) addCost += 1200;
+      if (document.getElementById('chkWheelchair').checked) addCost += 450;
+      if (document.getElementById('chkSankalp').checked) addCost += 750;
+      if (document.getElementById('chkCourier').checked) addCost += 350;
+
+      const totalService = fee * devotees;
+      const totalOffering = offering * devotees;
+      const grandTotal = totalService + totalOffering + addCost;
+
+      document.getElementById('feeBreakdownText').innerText = 
+        `सुविधा शुल्क: ₹${totalService} + मंदिर दान अनुमान: ₹${totalOffering} + अतिरिक्त: ₹${addCost}`;
+      document.getElementById('grandTotalText').innerText = `₹${grandTotal}`;
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const temple = document.getElementById('selTemple').selectedOptions[0].text;
+      const service = document.getElementById('selService').selectedOptions[0].text;
+      const date = document.getElementById('inputDate').value || 'शीघ्र';
+      const slot = document.getElementById('selSlot').value;
+      const devotees = document.getElementById('inputDevotees').value;
+      const name = document.getElementById('devoteeName').value;
+      const phone = document.getElementById('devoteePhone').value;
+      const total = document.getElementById('grandTotalText').innerText;
+
+      const msg = `जय श्री कृष्ण / हर हर महादेव! 🙏\nमैं दिव्य यात्रा (Divya Yatra) से अग्रिम बुकिंग करना चाहता हूँ:\n• मंदिर: ${temple}\n• सेवा: ${service}\n• तिथि: ${date} (${slot})\n• कुल श्रद्धालु: ${devotees} व्यक्ति\n• यजमान: ${name} (${phone})\n• कुल अनुमानित राशि: ${total}\n\nकृपया रसीद व सेवक मार्गदर्शन की पुष्टि करें।`;
+
+      window.open(`https://wa.me/919792906832?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function ringBell() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(852, ctx.currentTime);
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.8);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.8);
+      } catch (e) {}
+    }
+
+    // Set today date as default
+    document.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      const d = document.getElementById('inputDate');
+      if (d) d.value = today;
+      updateCalc();
+    });
+  </script>
+</body>
+</html>
